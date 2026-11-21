@@ -13,16 +13,16 @@
       "librarian": {
         "model": "custom/default"
       },
-      "metis": {
-        "model": "custom/default"
-      },
-      "momus": {
-        "model": "custom/default"
-      },
       "multimodal-looker": {
         "model": "custom/default"
       },
       "oracle": {
+        "model": "custom/default"
+      },
+      "plan-consultant": {
+        "model": "custom/default"
+      },
+      "plan-reviewer": {
         "model": "custom/default"
       },
       "prometheus": {
@@ -35,14 +35,16 @@
         "model": "custom/default"
       }
     },
-
     "background_task": {
+      "defaultConcurrency": 1,
       "messageStalenessTimeoutMs": 36000000,
+      "modelConcurrency": {
+        "custom/default": 1
+      },
       "staleTimeoutMs": 36000000,
       "syncPollTimeoutMs": 36000000,
       "taskTtlMs": 36000000
     },
-
     "categories": {
       "artistry": {
         "model": "custom/default"

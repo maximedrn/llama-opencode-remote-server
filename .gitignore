@@ -1,3 +1,6 @@
+# History files.
+.history/
+
 # Environment files.
 .env
 client.env

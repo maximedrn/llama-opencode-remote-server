@@ -135,31 +135,48 @@ bun run stack up --local
 cp clients/client.env.example clients/client.env
 ```
 
+Complete environment variables:
+
 ```env
-LLAMA_BASE_URL=http://127.0.0.1:8080
-LLAMA_API_KEY=[API_KEY]
-CLOUDFLARE_ACCESS_CLIENT_ID=
-CLOUDFLARE_ACCESS_CLIENT_SECRET=
+LLAMA_BASE_URL="http://127.0.0.1:8080"
+LLAMA_API_KEY="[API_KEY]"
+CLOUDFLARE_ACCESS_CLIENT_ID=""
+CLOUDFLARE_ACCESS_CLIENT_SECRET=""
 ```
 
-The API key is stored in:
+The `LLAMA_API_KEY` is stored in:
 
 ```text
 secrets/.llama_api_key
 ```
 
-Start OpenCode from the repository root. In PowerShell:
+Set OpenCode configuration system-wide:
+
+- In PowerShell:
 
 ```powershell
-$env:OPENCODE_CONFIG = (Resolve-Path 'clients/opencode.local.json').Path
-bun --env-file=clients/client.env exec 'opencode --standalone'
+New-Item -ItemType Directory -Force "$HOME/.config/opencode", "$HOME/.omo" | Out-Null
+
+# Select between local and remote.
+cp "clients/.config/opencode/opencode.local.json" "$HOME/.config/opencode/opencode.json"
+cp clients/client.env "$HOME/.config/opencode/client.env"
+cp clients/.omo/omo.jsonc "$HOME/.omo/omo.jsonc"
+
+New-Item -ItemType Directory -Force (Split-Path $PROFILE) | Out-Null
+Add-Content $PROFILE 'function opencode { bun --env-file="$HOME/.config/opencode/client.env" exec "opencode --standalone" }'
 ```
 
-In a POSIX shell:
+- In POSIX shell:
 
 ```bash
-OPENCODE_CONFIG="$PWD/clients/opencode.local.json" \
-bun --env-file=clients/client.env exec 'opencode --standalone'
+mkdir -p "$HOME/.config/opencode" "$HOME/.omo"
+
+cp clients/.config/opencode/opencode.local.json "$HOME/.config/opencode/opencode.json"
+cp clients/client.env "$HOME/.config/opencode/client.env"
+cp clients/.omo/omo.jsonc "$HOME/.omo/omo.jsonc"
+
+# Replace .zshrc with .bashrc or your shell configuration file.
+echo "alias opencode='bun --env-file=\"$HOME/.config/opencode/client.env\" exec \"opencode --standalone\"'" >> ~/.zshrc
 ```
 
 ### 5. Test
@@ -239,29 +256,47 @@ cp clients/client.env.example clients/client.env
 ```
 
 ```env
-LLAMA_BASE_URL=https://llm.example.com
-LLAMA_API_KEY=[API_KEY]
-CLOUDFLARE_ACCESS_CLIENT_ID=[CLIENT_ID]
-CLOUDFLARE_ACCESS_CLIENT_SECRET=[CLIENT_SECRET]
+LLAMA_BASE_URL="https://llm.example.com"
+LLAMA_API_KEY="[API_KEY]"
+CLOUDFLARE_ACCESS_CLIENT_ID="[CLIENT_ID]"
+CLOUDFLARE_ACCESS_CLIENT_SECRET="[CLIENT_SECRET]"
 ```
 
-The API key is stored in:
+The `LLAMA_API_KEY` is stored in:
 
 ```text
 secrets/.llama_api_key
 ```
 
-Start OpenCode v2 with the remote configuration. In PowerShell:
+Set OpenCode configuration system-wide:
+
+- In PowerShell:
 
 ```powershell
-$env:OPENCODE_CONFIG = (Resolve-Path 'clients/opencode.remote.json').Path
-bun --env-file=clients/client.env exec 'opencode --standalone'
+New-Item -ItemType Directory -Force "$HOME/.config/opencode", "$HOME/.omo" | Out-Null
+
+# Select between local and remote.
+cp "clients/.config/opencode/opencode.local.json" "$HOME/.config/opencode/opencode.json"
+cp clients/client.env "$HOME/.config/opencode/client.env"
+cp clients/.omo/omo.jsonc "$HOME/.omo/omo.jsonc"
+
+New-Item -ItemType Directory -Force (Split-Path $PROFILE) | Out-Null
+Add-Content $PROFILE 'function opencode { bun --env-file="$HOME/.config/opencode/client.env" exec "opencode --standalone" }'
 ```
 
-In a POSIX shell:
+- In POSIX shell:
 
 ```bash
-OPENCODE_CONFIG="$PWD/clients/opencode.remote.json" bun --env-file=clients/client.env exec 'opencode --standalone'
+mkdir -p "$HOME/.config/opencode" "$HOME/.omo"
+
+cp clients/.config/opencode/opencode.local.json "$HOME/.config/opencode/opencode.json"
+cp clients/client.env "$HOME/.config/opencode/client.env"
+cp clients/.omo/omo.jsonc "$HOME/.omo/omo.jsonc"
+
+chmod 600 "$HOME/.config/opencode/client.env"
+
+# Replace .zshrc with .bashrc or your shell configuration file.
+echo "alias opencode='bun --env-file=\"$HOME/.config/opencode/client.env\" exec \"opencode --standalone\"'" >> ~/.zshrc
 ```
 
 ### 9. Test
