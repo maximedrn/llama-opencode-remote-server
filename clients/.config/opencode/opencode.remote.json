@@ -1,10 +1,38 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "context7": {
+        "codemode": true,
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "github": {
+        "codemode": true,
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
+      },
+      "playwright": {
+        "codemode": true,
+        "command": ["npx", "-y", "@playwright/mcp@latest"],
+        "type": "local"
+      }
+    }
+  },
   "model": "custom/default",
   "permissions": [
-    { "action": "webfetch", "effect": "allow", "resource": "*" },
-    { "action": "websearch", "effect": "allow", "resource": "*" }
+    {
+      "action": "*",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "execute",
+      "effect": "allow",
+      "resource": "*"
+    }
   ],
+  "plugins": ["@tarquinen/opencode-dcp@latest", "oh-my-openagent"],
   "providers": {
     "custom": {
       "env": ["LLAMA_API_KEY"],
